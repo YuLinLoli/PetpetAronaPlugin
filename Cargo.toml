@@ -2,7 +2,7 @@
 # 插件发布名。真正的插件 id 是 src/lib.rs 里 PluginMeta::new 的第一个参数（"petpet"），
 # 它决定 plugins/<id>/、config/<id>/arona.yml 与 data/<id>/ 的目录名。
 name = "petpet-plugin"
-version = "0.1.9"
+version = "0.1.10"
 edition = "2024"
 description = "Arona 功能插件：把 Dituon/petpet 的模板渲染能力移植进 Arona 框架"
 license = "AGPL-3.0-or-later"
@@ -18,7 +18,7 @@ crate-type = ["cdylib", "rlib"]
 # 框架本体。插件只依赖 arona，且必须 default-features = false（gui 只在宿主打开）。
 # 包名是 arona-rs（crates.io 上的 arona 是另一个项目），库名仍是 arona。
 # 框架仓与本插件仓同在 G:\rustprojects 下，相对路径跟着仓库一起挪，不用记绝对位置。
-arona = { package = "arona-rs", path = "../Arona-rs/crates/arona", default-features = false }
+arona = { package = "arona-rs", path = "../Arona-rs/crates/arona", version = "1.7.0", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # 图像编解码：png/jpeg/webp/bmp 读入，gif 多帧读写。关掉默认特性避免拖入 avif/exr 等重依赖。
